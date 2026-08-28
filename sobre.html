@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Origem, princípios, desafios e referências do Baobá Digital, acervo digital de memória africana e afro-brasileira."
+    />
+    <title>O projeto | Baobá Digital</title>
+
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <!-- Marca que o JavaScript está ativo; o CSS usa isso para animar a entrada
+         dos blocos sem escondê-los de quem navega sem script. -->
+    <script>
+      document.documentElement.classList.add("js-ativo");
+    </script>
+  </head>
+
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="barra-topo d-none d-md-block">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span
+          ><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Salvador ·
+          Bahia · Brasil</span
+        >
+        <span
+          ><i class="bi bi-unlock me-1" aria-hidden="true"></i> Acervo aberto
+          para consulta e uso educacional</span
+        >
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-museu sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="marca-simbolo" aria-hidden="true"></span>
+          <span
+            >Baobá Digital
+            <small>Memória Africana e Afro-Brasileira</small>
+          </span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Abrir o menu de navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Início</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="menuAcervo"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Acervo</a
+              >
+              <ul class="dropdown-menu" aria-labelledby="menuAcervo">
+                <li>
+                  <a class="dropdown-item" href="acervo.html"
+                    >Documentos e imagens</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="linha-do-tempo.html"
+                    >Linha do tempo</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="saberes.html"
+                    >Saberes e tradições</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="sobre.html"
+                >O projeto</a
+              >
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-ocre btn-sm" href="contribua.html"
+                >Doe um documento</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="conteudo">
+      <header
+        class="capa-interna"
+        style="background-image: linear-gradient(rgba(16,27,51,.74), rgba(16,27,51,.93)), url('img/faixa-sobre.svg')"
+      >
+        <div class="container">
+          <nav aria-label="Você está em">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                O projeto
+              </li>
+            </ol>
+          </nav>
+          <p class="etiqueta-secao etiqueta-clara">Apresentação</p>
+          <h1>O projeto</h1>
+          <p class="texto-guia mb-0">
+            De onde veio a ideia, como o acervo é organizado e quais perguntas
+            continuam abertas.
+          </p>
+        </div>
+      </header>
+
+      <section class="secao">
+        <div class="container">
+          <div class="row gy-5 g-lg-5">
+            <div class="col-lg-7">
+              <p class="etiqueta-secao">Ponto de partida</p>
+              <h2>Uma geopolítica do conhecimento</h2>
+              <hr class="divisor-ocre" />
+              <p class="texto-guia">
+                Há uma divisão antiga entre os lugares onde a pesquisa é feita e
+                a cultura popular é produzida, de um lado, e os lugares onde a
+                informação é guardada, catalogada e protegida, de outro. Quase
+                sempre, o segundo grupo fica no Norte global; o primeiro, no Sul.
+                O resultado prático é conhecido de qualquer pesquisador
+                brasileiro: para estudar documentos sobre o próprio país, é
+                preciso viajar para fora dele.
+              </p>
+              <p class="texto-guia">
+                O Baobá Digital nasce como intervenção nesse arranjo. Não se
+                trata de acumular originais - trata-se de inverter o fluxo do
+                acesso. Um museu que não guarda peças, mas garante que elas
+                possam ser vistas de onde a história aconteceu.
+              </p>
+              <p class="texto-guia mb-0">
+                A referência direta é o Museu Afro Digital da Memória Africana e
+                Afro-Brasileira, coordenado por Livio Sansone na Universidade
+                Federal da Bahia, e o artigo em que ele descreve os dilemas
+                enfrentados ao criá-lo.
+              </p>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="citacao mb-4">
+                <p class="mb-0">
+                  O meio digital é um meio, não um fim: serve como aprender uma
+                  língua estrangeira - só é útil se você tiver algo a dizer
+                  nela.
+                </p>
+                <cite>Paráfrase de Livio Sansone, 2013</cite>
+              </div>
+
+              <div class="cartao-conceito">
+                <i class="bi bi-diagram-3 icone-conceito" aria-hidden="true"></i>
+                <h3 class="h5">Museu de museus</h3>
+                <p class="mb-0 small">
+                  Uma galeria pode reunir, numa exposição só, itens digitais de
+                  arquivos diferentes - inclusive de instituições que nunca
+                  poderiam emprestar os originais entre si.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao secao-papel">
+        <div class="container">
+          <div class="row mb-4">
+            <div class="col-lg-8">
+              <p class="etiqueta-secao">Núcleos regionais</p>
+              <h2>Quatro equipes, autonomia de curadoria</h2>
+              <p class="texto-guia mb-0">
+                Cada núcleo decide o que digitalizar e como organizar suas
+                galerias. O que é comum a todos: o padrão de descrição, o
+                repositório e a política de direitos. Itens vindos de estados sem
+                núcleo próprio entram por repatriação ou doação digital e
+                recebem, no código, a sigla do estado de origem - é o caso dos
+                registros paulistas do acervo.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-3 aparecer">
+              <div class="cartao-conceito h-100">
+                <span class="texto-codigo destaque-ocre d-block mb-2">BD.BA</span>
+                <h3 class="h5">Bahia</h3>
+                <p class="mb-0 small">
+                  Festas de largo, terreiros, capoeira e blocos afros. Sede da
+                  coordenação e da estação móvel de digitalização.
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 aparecer">
+              <div class="cartao-conceito h-100">
+                <span class="texto-codigo destaque-ocre d-block mb-2">BD.MA</span>
+                <h3 class="h5">Maranhão</h3>
+                <p class="mb-0 small">
+                  Comunidades quilombolas, tambor de crioula e acervos de
+                  famílias do interior do estado.
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 aparecer">
+              <div class="cartao-conceito h-100">
+                <span class="texto-codigo destaque-ocre d-block mb-2">BD.PE</span>
+                <h3 class="h5">Pernambuco</h3>
+                <p class="mb-0 small">
+                  Maracatus, movimentos sociais urbanos e arquivos de coletivos
+                  de bairro do Recife.
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 aparecer">
+              <div class="cartao-conceito h-100">
+                <span class="texto-codigo destaque-ocre d-block mb-2">BD.RJ</span>
+                <h3 class="h5">Rio de Janeiro</h3>
+                <p class="mb-0 small">
+                  Associativismo negro, escolas de samba, imprensa e história
+                  oral de lideranças religiosas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao secao-escura">
+        <div class="container">
+          <div class="row gy-5 g-lg-5">
+            <div class="col-lg-5">
+              <p class="etiqueta-secao etiqueta-clara">Dilemas</p>
+              <h2>Perguntas que não têm resposta pronta</h2>
+              <p class="texto-guia mb-0">
+                Um acervo assim não é um problema técnico com solução conhecida.
+                As decisões abaixo são tomadas caso a caso, e revistas quando
+                erramos.
+              </p>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="accordion accordion-museu" id="acordeaoDilemas">
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="dilema1">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#respostaDilema1"
+                      aria-expanded="false"
+                      aria-controls="respostaDilema1"
+                    >
+                      Preservar a memória ou proteger a imagem?
+                    </button>
+                  </h3>
+                  <div
+                    id="respostaDilema1"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="dilema1"
+                    data-bs-parent="#acordeaoDilemas"
+                  >
+                    <div class="accordion-body">
+                      Existe um dever de guardar o registro da experiência
+                      afro-brasileira e existe, ao mesmo tempo, uma demanda
+                      crescente por controle sobre como fotografias, letras e
+                      imagens produzidas por pessoas negras circulam. Os dois
+                      lados são legítimos. Nossa saída é dar a decisão a quem
+                      aparece no documento, e não a quem o guarda.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="dilema2">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#respostaDilema2"
+                      aria-expanded="false"
+                      aria-controls="respostaDilema2"
+                    >
+                      O que é, afinal, cultura afro-brasileira?
+                    </button>
+                  </h3>
+                  <div
+                    id="respostaDilema2"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="dilema2"
+                    data-bs-parent="#acordeaoDilemas"
+                  >
+                    <div class="accordion-body">
+                      Patrimonializar exige delimitar, e delimitar entra em
+                      choque com a noção de cultura como algo dinâmico. Some-se
+                      a isso a escala: a população negra não é minoria no Brasil,
+                      é mais da metade do país. Qualquer seleção será parcial -
+                      o que podemos fazer é declarar os critérios em vez de
+                      escondê-los.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="dilema3">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#respostaDilema3"
+                      aria-expanded="false"
+                      aria-controls="respostaDilema3"
+                    >
+                      Quem pode ser autor de um documento?
+                    </button>
+                  </h3>
+                  <div
+                    id="respostaDilema3"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="dilema3"
+                    data-bs-parent="#acordeaoDilemas"
+                  >
+                    <div class="accordion-body">
+                      Pesquisadores costumam falar em “meus documentos” e “meus
+                      informantes”. O acervo trabalha contra esse hábito:
+                      colecionadores, pesquisadores autodidatas, mestres de
+                      tradição e ativistas assinam galerias em igualdade de
+                      condições com professores universitários.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="dilema4">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#respostaDilema4"
+                      aria-expanded="false"
+                      aria-controls="respostaDilema4"
+                    >
+                      Como expor a dor sem transformá-la em espetáculo?
+                    </button>
+                  </h3>
+                  <div
+                    id="respostaDilema4"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="dilema4"
+                    data-bs-parent="#acordeaoDilemas"
+                  >
+                    <div class="accordion-body">
+                      Este é também um acervo sobre o racismo, e não apenas sobre
+                      cultura. Colocar a violência em exposição exige um cuidado
+                      que os museus do Holocausto e do apartheid vêm discutindo
+                      há décadas - literatura que consultamos antes de montar
+                      cada galeria sobre o tema.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header" id="dilema5">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#respostaDilema5"
+                      aria-expanded="false"
+                      aria-controls="respostaDilema5"
+                    >
+                      O digital resolve a falta de museus?
+                    </button>
+                  </h3>
+                  <div
+                    id="respostaDilema5"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="dilema5"
+                    data-bs-parent="#acordeaoDilemas"
+                  >
+                    <div class="accordion-body">
+                      Não. Museu digital não substitui museu com porta, guarda e
+                      orçamento - a visita física e a digital são complementares.
+                      Há uma ironia em o Sul global apostar no imaterial e no
+                      digital justamente porque lhe faltaram prédios e verba. O
+                      digital amplia possibilidades; não corrige a desigualdade
+                      que o produziu.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao" id="referencias">
+        <div class="container">
+          <div class="row gy-5 g-lg-5">
+            <div class="col-lg-7">
+              <p class="etiqueta-secao">Referências</p>
+              <h2>O que foi lido para chegar até aqui</h2>
+              <hr class="divisor-ocre" />
+              <ul class="list-unstyled">
+                <li class="mb-3">
+                  SANSONE, Livio. The dilemmas of digital patrimonialization:
+                  the Digital Museum of African and Afro-Brazilian memory.
+                  <em>History in Africa</em>, v. 40, p. 257-273, 2013.
+                </li>
+                <li class="mb-3">
+                  SANSONE, Livio. <em>Blackness without ethnicity</em>:
+                  constructing race in Brazil. Nova York: Palgrave, 2003.
+                </li>
+                <li class="mb-3">
+                  SANTOS, Myrian Sepúlveda dos. Museums without a past: the
+                  Brazilian case. <em>International Journal of Cultural
+                  Studies</em>, v. 6, n. 2, p. 180-201, 2003.
+                </li>
+                <li class="mb-3">
+                  SCHWARCZ, Lilia Moritz. <em>O espetáculo das raças</em>:
+                  cientistas, instituições e questão racial no Brasil,
+                  1870-1930. São Paulo: Companhia das Letras, 1993.
+                </li>
+                <li class="mb-3">
+                  WILLIAMS, Daryle. <em>Culture wars in Brazil</em>: the first
+                  Vargas regime, 1930-1945. Durham: Duke University Press, 2001.
+                </li>
+                <li class="mb-3">
+                  BRASIL. <em>Lei nº 10.639, de 9 de janeiro de 2003</em>.
+                  Estabelece a obrigatoriedade do ensino de história e cultura
+                  afro-brasileira na educação básica. Brasília, 2003.
+                </li>
+                <li class="mb-0">
+                  MUSEU AFRO DIGITAL DA MEMÓRIA AFRICANA E AFRO-BRASILEIRA.
+                  Salvador: UFBA. Disponível em:
+                  <a href="https://museuafrodigital.ufba.br/" target="_blank" rel="noopener"
+                    >https://museuafrodigital.ufba.br/</a
+                  >. Acesso em: 20 ago. 2026.
+                </li>
+              </ul>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="painel-formulario">
+                <p class="etiqueta-secao">Sobre este site</p>
+                <h3 class="h5">Exercício acadêmico</h3>
+                <p class="small">
+                  Este site foi desenvolvido como trabalho da disciplina de
+                  desenvolvimento web, a partir da leitura do artigo de Livio
+                  Sansone e da análise do Museu Afro Digital da UFBA.
+                </p>
+                <p class="small">
+                  O acervo apresentado é uma <strong>simulação didática</strong>:
+                  os itens e os códigos de catálogo foram criados para demonstrar
+                  o funcionamento da interface, e o formulário de doação valida
+                  os campos sem enviar dados. As informações históricas e as
+                  políticas de acervo, essas sim, seguem o que a bibliografia
+                  descreve.
+                </p>
+                <p class="small">
+                  Os números da página inicial correspondem ao que está
+                  efetivamente publicado aqui: 12 itens, 6 tipos de suporte, 5
+                  estados de origem e 4 núcleos regionais.
+                </p>
+                <p class="small mb-0">
+                  Construído com HTML5, CSS3, Bootstrap 5 e JavaScript, sem
+                  dependência de backend.
+                </p>
+              </div>
+
+              <div class="cartao-conceito mt-4" id="imagens">
+                <i class="bi bi-image icone-conceito" aria-hidden="true"></i>
+                <h3 class="h5">Por que as imagens são abstratas</h3>
+                <p class="small">
+                  Nenhuma ficha traz reprodução fotográfica, e isso é uma
+                  decisão, não uma falta. Um acervo que condiciona a publicação à
+                  autorização de quem aparece na imagem não pode ilustrar as
+                  próprias páginas com fotografias de terceiros - seria contrariar
+                  em casa o que se defende na política de direitos.
+                </p>
+                <p class="small mb-0">
+                  As composições geométricas foram desenhadas em SVG para este
+                  projeto. Cada uma distingue um item do outro, como faria uma
+                  etiqueta colorida numa estante. Nenhuma delas pretende mostrar
+                  o documento que a ficha descreve.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5>Baobá Digital</h5>
+            <p class="small">
+              Acervo digital de memória africana e afro-brasileira. Documentos
+              abertos para pesquisa, ensino e uso das próprias comunidades que
+              os produziram.
+            </p>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>Navegar</h5>
+            <ul class="lista-rodape">
+              <li><a href="index.html">Início</a></li>
+              <li><a href="acervo.html">Acervo</a></li>
+              <li><a href="linha-do-tempo.html">Linha do tempo</a></li>
+              <li><a href="saberes.html">Saberes</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>Participar</h5>
+            <ul class="lista-rodape">
+              <li><a href="contribua.html">Doar documento</a></li>
+              <li><a href="sobre.html">O projeto</a></li>
+              <li><a href="sobre.html#referencias">Referências</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5>Referência do projeto</h5>
+            <p class="small mb-2">
+              Site desenvolvido a partir da leitura do artigo de Livio Sansone
+              sobre patrimonialização digital e da visita ao Museu Afro Digital
+              da UFBA.
+            </p>
+            <a
+              class="small"
+              href="https://museuafrodigital.ufba.br/"
+              target="_blank"
+              rel="noopener"
+              >museuafrodigital.ufba.br
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
+
+        <p class="creditos mb-0">
+          Baobá Digital · <span data-ano>2026</span> · Projeto acadêmico de
+          desenvolvimento para Internet
+        </p>
+      </div>
+    </footer>
+
+    <button
+      class="btn-voltar-topo"
+      type="button"
+      aria-label="Voltar ao topo da página"
+    >
+      <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/principal.js"></script>
+  </body>
+</html>

@@ -1,0 +1,982 @@
+/* ==========================================================================
+   Baobá Digital — folha de estilos do projeto
+   Personalização aplicada sobre o Bootstrap 5.3
+   Sumário:
+   1. Variáveis e reset
+   2. Tipografia
+   3. Cabeçalho e navegação
+   4. Carrossel / capa
+   5. Componentes de conteúdo (fichas, seções, números)
+   6. Linha do tempo
+   7. Formulário e rodapé
+   8. Utilitários, animações e responsividade
+   ========================================================================== */
+
+/* 1. Variáveis e reset ---------------------------------------------------- */
+:root {
+  --anil-900: #101b33;
+  --anil-700: #1b2a4a;
+  --anil-500: #2e4a7d;
+  --ocre: #e0a02f;
+  --ocre-claro: #f0c979;
+  --urucum: #c4432b;
+  --verde: #2f6b52;
+  --papel: #f3eee5;
+  --papel-escuro: #e6ddcd;
+  --carvao: #14161a;
+
+  --fonte-titulo: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --fonte-texto: "Spectral", Georgia, serif;
+  --fonte-codigo: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Sobrescreve variáveis do próprio Bootstrap 5.3 */
+  --bs-body-bg: var(--papel);
+  --bs-body-color: var(--carvao);
+  --bs-body-font-family: var(--fonte-texto);
+  --bs-link-color-rgb: 46, 74, 125;
+  --bs-link-hover-color-rgb: 16, 27, 51;
+  --bs-border-radius: 0.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--papel);
+  color: var(--carvao);
+  font-family: var(--fonte-texto);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+/* Fundo com trama sutil, feita só com CSS */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: linear-gradient(
+      90deg,
+      rgba(16, 27, 51, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(rgba(16, 27, 51, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Atalho de acessibilidade para pular direto ao conteúdo */
+.pular-conteudo {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 1100;
+  background: var(--ocre);
+  color: var(--anil-900);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+}
+
+.pular-conteudo:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+/* 2. Tipografia ----------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.fonte-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--anil-900);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+}
+
+.texto-codigo {
+  font-family: var(--fonte-codigo);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Etiqueta que abre cada seção — indica a natureza do bloco */
+.etiqueta-secao {
+  font-family: var(--fonte-codigo);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--urucum);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.etiqueta-secao::before {
+  content: "";
+  width: 2.2rem;
+  height: 2px;
+  background: var(--ocre);
+  display: inline-block;
+}
+
+.etiqueta-secao.etiqueta-clara {
+  color: var(--ocre-claro);
+}
+
+.texto-guia {
+  max-width: 62ch;
+  font-size: 1.06rem;
+}
+
+.destaque-ocre {
+  color: var(--ocre);
+}
+
+/* 3. Cabeçalho e navegação ------------------------------------------------ */
+.barra-topo {
+  background-color: var(--anil-900);
+  color: var(--papel);
+  font-family: var(--fonte-codigo);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(224, 160, 47, 0.35);
+}
+
+.navbar-museu {
+  background-color: var(--anil-700);
+  border-bottom: 3px solid var(--ocre);
+  padding-block: 0.65rem;
+}
+
+.navbar-museu .navbar-brand {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--papel);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-museu .navbar-brand small {
+  display: block;
+  font-family: var(--fonte-codigo);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--ocre-claro);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Marca: quatro quadrantes em cores distintas e um miolo claro, separado por
+   um anel fino para que nenhuma cor encoste na vizinha. */
+.marca-simbolo {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  background: radial-gradient(
+      circle at 50% 50%,
+      var(--papel) 0 28%,
+      var(--anil-900) 28% 34%,
+      transparent 34%
+    ),
+    conic-gradient(
+      var(--urucum) 0 25%,
+      var(--ocre) 0 50%,
+      var(--verde) 0 75%,
+      var(--anil-500) 0
+    );
+}
+
+.navbar-museu .nav-link {
+  color: rgba(243, 238, 229, 0.85);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding-inline: 0.9rem;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-museu .nav-link:hover,
+.navbar-museu .nav-link:focus {
+  color: #fff;
+  border-bottom-color: var(--ocre);
+}
+
+.navbar-museu .nav-link.active {
+  color: var(--ocre);
+  border-bottom-color: var(--ocre);
+}
+
+.navbar-museu .dropdown-menu {
+  border: 0;
+  border-top: 3px solid var(--ocre);
+  border-radius: 0;
+  background: var(--anil-900);
+}
+
+.navbar-museu .dropdown-item {
+  color: rgba(243, 238, 229, 0.85);
+  font-family: var(--fonte-titulo);
+  font-size: 0.94rem;
+}
+
+.navbar-museu .dropdown-item:hover,
+.navbar-museu .dropdown-item:focus {
+  background: var(--anil-500);
+  color: #fff;
+}
+
+/* 4. Carrossel / capa ----------------------------------------------------- */
+.capa-carrossel .carousel-item {
+  height: 78vh;
+  min-height: 460px;
+}
+
+.capa-carrossel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capa-conteudo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Escurece o lado do texto para garantir contraste sobre qualquer imagem */
+.capa-conteudo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(16, 27, 51, 0.92) 0%,
+    rgba(16, 27, 51, 0.78) 38%,
+    rgba(16, 27, 51, 0.25) 68%,
+    rgba(16, 27, 51, 0.1) 100%
+  );
+}
+
+.capa-conteudo .container {
+  position: relative;
+  z-index: 1;
+}
+
+.capa-conteudo .container {
+  color: var(--papel);
+}
+
+.capa-titulo {
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(10, 15, 30, 0.55);
+  max-width: 18ch;
+}
+
+.capa-texto {
+  max-width: 46ch;
+  color: rgba(243, 238, 229, 0.92);
+  font-size: 1.1rem;
+}
+
+.capa-carrossel .carousel-indicators [data-bs-target] {
+  width: 42px;
+  height: 4px;
+  border: 0;
+  background-color: rgba(243, 238, 229, 0.45);
+  opacity: 1;
+}
+
+.capa-carrossel .carousel-indicators .active {
+  background-color: var(--ocre);
+}
+
+/* Faixa interna usada nas páginas secundárias */
+.capa-interna {
+  position: relative;
+  padding: 5.5rem 0 4rem;
+  background-color: var(--anil-900);
+  background-size: cover;
+  background-position: center;
+  color: var(--papel);
+}
+
+.capa-interna h1,
+.capa-interna p {
+  color: var(--papel);
+}
+
+.capa-interna .breadcrumb {
+  --bs-breadcrumb-divider-color: rgba(243, 238, 229, 0.5);
+  --bs-breadcrumb-item-active-color: var(--ocre-claro);
+  font-family: var(--fonte-codigo);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.capa-interna .breadcrumb a {
+  color: rgba(243, 238, 229, 0.8);
+  text-decoration: none;
+}
+
+.capa-interna .breadcrumb a:hover {
+  color: var(--ocre);
+}
+
+/* 5. Componentes de conteúdo ---------------------------------------------- */
+.secao {
+  padding: 4.5rem 0;
+}
+
+.secao-escura {
+  background-color: var(--anil-900);
+  color: rgba(243, 238, 229, 0.9);
+}
+
+.secao-escura h2,
+.secao-escura h3,
+.secao-escura h4 {
+  color: #fff;
+}
+
+.secao-papel {
+  background-color: var(--papel-escuro);
+}
+
+/* Botões */
+.btn-ocre {
+  background-color: var(--ocre);
+  border: 2px solid var(--ocre);
+  color: var(--anil-900);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  border-radius: 0;
+  padding: 0.65rem 1.5rem;
+}
+
+.btn-ocre:hover {
+  background-color: transparent;
+  color: var(--ocre);
+}
+
+/* O foco não inverte o botão: só marca a borda, para o contorno continuar
+   visível em quem navega pelo teclado sem o botão "sumir" depois do clique. */
+.btn-ocre:focus,
+.btn-ocre:focus-visible {
+  background-color: var(--ocre);
+  color: var(--anil-900);
+  outline: 3px solid var(--anil-900);
+  outline-offset: 2px;
+}
+
+.btn-contorno {
+  background-color: transparent;
+  border: 2px solid rgba(243, 238, 229, 0.65);
+  color: var(--papel);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  border-radius: 0;
+  padding: 0.65rem 1.5rem;
+}
+
+.btn-contorno:hover {
+  background-color: var(--papel);
+  color: var(--anil-900);
+}
+
+.btn-contorno:focus,
+.btn-contorno:focus-visible {
+  outline: 3px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+.btn-anil {
+  background-color: var(--anil-700);
+  border: 2px solid var(--anil-700);
+  color: var(--papel);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  border-radius: 0;
+  padding: 0.65rem 1.5rem;
+}
+
+.btn-anil:hover {
+  background-color: transparent;
+  color: var(--anil-700);
+}
+
+.btn-anil:focus,
+.btn-anil:focus-visible {
+  background-color: var(--anil-700);
+  color: var(--papel);
+  outline: 3px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+/* Ficha de acervo — o cartão é montado como uma ficha catalográfica */
+.ficha {
+  background: #fff;
+  border: 1px solid var(--papel-escuro);
+  border-radius: 0;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ficha:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(16, 27, 51, 0.18);
+}
+
+.ficha-figura {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.ficha-figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.ficha:hover .ficha-figura img {
+  transform: scale(1.06);
+}
+
+.ficha-tipo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--anil-900);
+  color: var(--ocre);
+  font-family: var(--fonte-codigo);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+}
+
+.ficha-corpo {
+  padding: 1.15rem 1.25rem 1.35rem;
+  border-top: 3px solid var(--ocre);
+}
+
+.ficha-codigo {
+  font-family: var(--fonte-codigo);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--urucum);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.ficha-titulo {
+  font-size: 1.12rem;
+  margin-bottom: 0.5rem;
+}
+
+.ficha-resumo {
+  font-size: 0.93rem;
+  color: #3b4048;
+  margin-bottom: 0.9rem;
+}
+
+.ficha-meta {
+  font-family: var(--fonte-codigo);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  text-transform: uppercase;
+  border-top: 1px dashed var(--papel-escuro);
+  padding-top: 0.7rem;
+}
+
+/* Cartão simples de conceito (repatriação, doação, etnografia, generosidade) */
+/* Sem altura fixa aqui: quando o cartão está sozinho numa coluna de grade e
+   precisa acompanhar a altura dos vizinhos, use a classe h-100 do Bootstrap
+   no próprio elemento. Fixar height: 100% na classe faz o cartão esticar
+   também quando ele divide a coluna com outros blocos, e aí ele transborda. */
+.cartao-conceito {
+  background: #fff;
+  border: 1px solid var(--papel-escuro);
+  border-left: 5px solid var(--ocre);
+  padding: 1.6rem 1.4rem;
+}
+
+.cartao-conceito .icone-conceito {
+  font-size: 1.9rem;
+  color: var(--anil-500);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.secao-escura .cartao-conceito {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(243, 238, 229, 0.15);
+  border-left-color: var(--ocre);
+  color: rgba(243, 238, 229, 0.85);
+}
+
+.secao-escura .cartao-conceito .icone-conceito {
+  color: var(--ocre);
+}
+
+/* Bloco de números do acervo */
+.numero-acervo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 800;
+  color: var(--ocre);
+  line-height: 1;
+}
+
+.numero-rotulo {
+  font-family: var(--fonte-codigo);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 229, 0.7);
+}
+
+/* Citação do artigo de referência */
+.citacao {
+  border-left: 5px solid var(--ocre);
+  background: #fff;
+  padding: 1.6rem 1.8rem;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.citacao cite {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--fonte-codigo);
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--urucum);
+}
+
+/* Filtros do acervo */
+.barra-filtros {
+  background: #fff;
+  border: 1px solid var(--papel-escuro);
+  padding: 1.1rem;
+}
+
+.btn-filtro {
+  border: 1px solid var(--anil-500);
+  background: transparent;
+  color: var(--anil-700);
+  font-family: var(--fonte-codigo);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0;
+}
+
+.btn-filtro:hover {
+  background: var(--anil-500);
+  color: #fff;
+}
+
+.btn-filtro.ativo {
+  background: var(--anil-900);
+  border-color: var(--anil-900);
+  color: var(--ocre);
+}
+
+/* Abas */
+.nav-abas .nav-link {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--anil-700);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+}
+
+.nav-abas .nav-link.active {
+  background: transparent;
+  color: var(--urucum);
+  border-bottom-color: var(--ocre);
+}
+
+/* Acordeão */
+.accordion-museu .accordion-item {
+  border: 1px solid var(--papel-escuro);
+  border-radius: 0;
+  margin-bottom: 0.75rem;
+  background: #fff;
+}
+
+.accordion-museu .accordion-button {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  color: var(--anil-900);
+  background: #fff;
+  border-radius: 0;
+}
+
+.accordion-museu .accordion-button:not(.collapsed) {
+  background: var(--anil-900);
+  color: var(--ocre);
+  box-shadow: none;
+}
+
+.accordion-museu .accordion-button:not(.collapsed)::after {
+  filter: invert(1);
+}
+
+.accordion-museu .accordion-button:focus {
+  box-shadow: none;
+  border-color: var(--ocre);
+}
+
+/* Tabela */
+.tabela-acervo thead {
+  background: var(--anil-900);
+  color: var(--ocre);
+}
+
+.tabela-acervo th {
+  font-family: var(--fonte-codigo);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tabela-acervo td {
+  font-size: 0.94rem;
+  vertical-align: middle;
+}
+
+/* Modal */
+.modal-museu .modal-content {
+  border-radius: 0;
+  border: 0;
+  border-top: 5px solid var(--ocre);
+}
+
+.modal-museu .modal-header {
+  background: var(--anil-900);
+  color: #fff;
+  border-radius: 0;
+}
+
+.modal-museu .modal-title {
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.modal-museu .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+}
+
+/* 6. Linha do tempo ------------------------------------------------------- */
+.linha-tempo {
+  position: relative;
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--ocre),
+    var(--urucum),
+    var(--anil-500)
+  );
+}
+
+.marco {
+  position: relative;
+  padding-left: 3.25rem;
+  padding-bottom: 2.4rem;
+}
+
+.marco::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  background: var(--papel);
+  border: 4px solid var(--ocre);
+  border-radius: 50%;
+}
+
+.marco-ano {
+  font-family: var(--fonte-codigo);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--urucum);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.marco-titulo {
+  font-size: 1.24rem;
+  margin-bottom: 0.4rem;
+}
+
+.marco-texto {
+  font-size: 0.98rem;
+  max-width: 70ch;
+  margin-bottom: 0;
+}
+
+.marco-lei::before {
+  border-color: var(--urucum);
+  background: var(--urucum);
+}
+
+@media (min-width: 768px) {
+  .linha-tempo::before {
+    left: 50%;
+    transform: translateX(-1px);
+  }
+
+  .marco {
+    width: 50%;
+    padding-left: 0;
+    padding-right: 3rem;
+    text-align: right;
+  }
+
+  .marco::before {
+    left: auto;
+    right: -11px;
+  }
+
+  .marco:nth-child(even) {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: 3rem;
+    text-align: left;
+  }
+
+  .marco:nth-child(even)::before {
+    right: auto;
+    left: -11px;
+  }
+
+  .marco-texto {
+    margin-left: auto;
+  }
+
+  .marco:nth-child(even) .marco-texto {
+    margin-left: 0;
+  }
+}
+
+/* 7. Formulário e rodapé -------------------------------------------------- */
+.painel-formulario {
+  background: #fff;
+  border: 1px solid var(--papel-escuro);
+  border-top: 5px solid var(--ocre);
+  padding: 2rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0;
+  border: 1px solid #c8bfae;
+  padding: 0.7rem 0.85rem;
+  font-family: var(--fonte-texto);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--anil-500);
+  box-shadow: 0 0 0 0.2rem rgba(46, 74, 125, 0.15);
+}
+
+.form-label {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--anil-900);
+}
+
+.input-group-text {
+  border-radius: 0;
+  background: var(--papel-escuro);
+  border-color: #c8bfae;
+}
+
+.rodape {
+  background: var(--anil-900);
+  color: rgba(243, 238, 229, 0.75);
+  padding: 3.5rem 0 1.5rem;
+  border-top: 4px solid var(--ocre);
+}
+
+.rodape h5 {
+  color: #fff;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.rodape a {
+  color: rgba(243, 238, 229, 0.75);
+  text-decoration: none;
+}
+
+.rodape a:hover {
+  color: var(--ocre);
+  text-decoration: underline;
+}
+
+.rodape .lista-rodape {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.rodape .lista-rodape li {
+  margin-bottom: 0.45rem;
+}
+
+.creditos {
+  border-top: 1px solid rgba(243, 238, 229, 0.15);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  font-family: var(--fonte-codigo);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 229, 0.5);
+}
+
+/* 8. Utilitários, animações e responsividade ------------------------------ */
+.btn-voltar-topo {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 1030;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anil-900);
+  color: var(--ocre);
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(12px);
+}
+
+.btn-voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* O bloco só começa escondido se o JavaScript estiver ativo. Sem script,
+   o conteúdo continua visível — a animação é enfeite, não requisito. */
+.js-ativo .aparecer {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js-ativo .aparecer.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.divisor-ocre {
+  width: 70px;
+  height: 4px;
+  background: var(--ocre);
+  border: 0;
+  opacity: 1;
+  margin: 1.2rem 0 1.6rem;
+}
+
+.mapa-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .secao {
+    padding: 3rem 0;
+  }
+
+  .capa-carrossel .carousel-item {
+    height: 68vh;
+    min-height: 400px;
+  }
+
+  .painel-formulario {
+    padding: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aparecer,
+  .ficha,
+  .ficha-figura img,
+  .btn-voltar-topo {
+    transition: none;
+  }
+
+  .aparecer {
+    opacity: 1;
+    transform: none;
+  }
+}

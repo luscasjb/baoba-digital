@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Linha do tempo da história afro-brasileira: da diáspora forçada às leis de reconhecimento e às políticas de patrimônio."
+    />
+    <title>Linha do tempo | Baobá Digital</title>
+
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <!-- Marca que o JavaScript está ativo; o CSS usa isso para animar a entrada
+         dos blocos sem escondê-los de quem navega sem script. -->
+    <script>
+      document.documentElement.classList.add("js-ativo");
+    </script>
+  </head>
+
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="barra-topo d-none d-md-block">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span
+          ><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Salvador ·
+          Bahia · Brasil</span
+        >
+        <span
+          ><i class="bi bi-unlock me-1" aria-hidden="true"></i> Acervo aberto
+          para consulta e uso educacional</span
+        >
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-museu sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="marca-simbolo" aria-hidden="true"></span>
+          <span
+            >Baobá Digital
+            <small>Memória Africana e Afro-Brasileira</small>
+          </span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Abrir o menu de navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Início</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle active"
+                href="#"
+                id="menuAcervo"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Acervo</a
+              >
+              <ul class="dropdown-menu" aria-labelledby="menuAcervo">
+                <li>
+                  <a class="dropdown-item" href="acervo.html"
+                    >Documentos e imagens</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="linha-do-tempo.html"
+                    >Linha do tempo</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="saberes.html"
+                    >Saberes e tradições</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sobre.html">O projeto</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-ocre btn-sm" href="contribua.html"
+                >Doe um documento</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="conteudo">
+      <header
+        class="capa-interna"
+        style="background-image: linear-gradient(rgba(16,27,51,.75), rgba(16,27,51,.94)), url('img/destaque-3.svg')"
+      >
+        <div class="container">
+          <nav aria-label="Você está em">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                Linha do tempo
+              </li>
+            </ol>
+          </nav>
+          <p class="etiqueta-secao etiqueta-clara">Cronologia comentada</p>
+          <h1>Linha do tempo</h1>
+          <p class="texto-guia mb-0">
+            Quatro séculos e meio em três recortes. A cronologia não é neutra:
+            escolher o que entra numa linha do tempo já é uma forma de decidir o
+            que será lembrado.
+          </p>
+        </div>
+      </header>
+
+      <section class="secao">
+        <div class="container">
+          <ul
+            class="nav nav-pills nav-abas justify-content-center mb-5 flex-column flex-sm-row"
+            id="abasPeriodo"
+            role="tablist"
+          >
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="aba-colonia"
+                data-bs-toggle="pill"
+                data-bs-target="#painel-colonia"
+                type="button"
+                role="tab"
+                aria-controls="painel-colonia"
+                aria-selected="true"
+              >
+                Diáspora e escravidão · 1538-1888
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="aba-republica"
+                data-bs-toggle="pill"
+                data-bs-target="#painel-republica"
+                type="button"
+                role="tab"
+                aria-controls="painel-republica"
+                aria-selected="false"
+              >
+                Organização e luta · 1889-1999
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="aba-patrimonio"
+                data-bs-toggle="pill"
+                data-bs-target="#painel-patrimonio"
+                type="button"
+                role="tab"
+                aria-controls="painel-patrimonio"
+                aria-selected="false"
+              >
+                Direitos e patrimônio · 2000-hoje
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="conteudoPeriodo">
+            <!-- Período 1 -->
+            <div
+              class="tab-pane fade show active"
+              id="painel-colonia"
+              role="tabpanel"
+              aria-labelledby="aba-colonia"
+              tabindex="0"
+            >
+              <ol class="linha-tempo">
+                <li class="marco">
+                  <span class="marco-ano">1538</span>
+                  <h2 class="marco-titulo">
+                    Começa o tráfico transatlântico para o Brasil
+                  </h2>
+                  <p class="marco-texto">
+                    Ao longo de mais de três séculos, o país recebeu o maior
+                    contingente de africanos escravizados de todo o continente
+                    americano. Os registros de embarque e desembarque, hoje
+                    reunidos em bases internacionais, são a principal fonte para
+                    dimensionar esse deslocamento forçado.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1595-1694</span>
+                  <h2 class="marco-titulo">Quilombo dos Palmares</h2>
+                  <p class="marco-texto">
+                    Na serra da Barriga, atual Alagoas, um conjunto de
+                    povoados resistiu por quase um século a expedições
+                    portuguesas e holandesas. Palmares deixou de ser tratado
+                    como episódio de fuga para ser lido como experiência
+                    política e territorial autônoma.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1835</span>
+                  <h2 class="marco-titulo">Revolta dos Malês, em Salvador</h2>
+                  <p class="marco-texto">
+                    Levante organizado por africanos muçulmanos, com planejamento
+                    escrito em árabe. Os autos do processo, guardados em arquivo
+                    público, revelam níveis de alfabetização que a historiografia
+                    tradicional não esperava encontrar.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1871</span>
+                  <h2 class="marco-titulo">Lei do Ventre Livre</h2>
+                  <p class="marco-texto">
+                    Declarou livres os filhos de mulheres escravizadas nascidos a
+                    partir daquela data, mantendo-os sob tutela do senhor até a
+                    maioridade. É uma lei de transição lenta, e as cartas de
+                    alforria do período mostram o quanto a liberdade continuou
+                    sendo comprada.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1888</span>
+                  <h2 class="marco-titulo">Abolição da escravatura</h2>
+                  <p class="marco-texto">
+                    A Lei Áurea encerrou a escravidão legal sem nenhuma medida de
+                    reparação, acesso à terra ou instrução. O que veio depois -
+                    exclusão do mercado de trabalho, criminalização de práticas
+                    culturais, ausência de política pública — está no centro das
+                    desigualdades que o país discute até hoje.
+                  </p>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Período 2 -->
+            <div
+              class="tab-pane fade"
+              id="painel-republica"
+              role="tabpanel"
+              aria-labelledby="aba-republica"
+              tabindex="0"
+            >
+              <ol class="linha-tempo">
+                <li class="marco">
+                  <span class="marco-ano">1915</span>
+                  <h2 class="marco-titulo">A imprensa negra paulista</h2>
+                  <p class="marco-texto">
+                    Dezenas de jornais feitos por e para a população negra
+                    circularam em São Paulo nas primeiras décadas do século XX.
+                    Tratavam de trabalho, educação, casamento, futebol e
+                    discriminação - e hoje são fonte central para entender o
+                    associativismo do período.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1931</span>
+                  <h2 class="marco-titulo">Frente Negra Brasileira</h2>
+                  <p class="marco-texto">
+                    Primeira organização negra de alcance nacional, com escolas,
+                    departamento jurídico e jornal próprio. Foi fechada em 1937,
+                    com a instalação do Estado Novo, junto com os demais partidos
+                    e associações políticas.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1944</span>
+                  <h2 class="marco-titulo">Teatro Experimental do Negro</h2>
+                  <p class="marco-texto">
+                    Criado por Abdias Nascimento no Rio de Janeiro, formou atores
+                    e atrizes negras num teatro que os relegava a papéis
+                    subalternos, e articulou alfabetização, publicação e
+                    militância cultural.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1978</span>
+                  <h2 class="marco-titulo">Movimento Negro Unificado</h2>
+                  <p class="marco-texto">
+                    Ato público nas escadarias do Teatro Municipal de São Paulo
+                    marcou o lançamento do MNU, em plena ditadura militar. A pauta
+                    incluía o combate à violência policial e a denúncia do mito da
+                    democracia racial.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1988</span>
+                  <h2 class="marco-titulo">Constituição Federal</h2>
+                  <p class="marco-texto">
+                    O texto tornou o racismo crime inafiançável e imprescritível e
+                    reconheceu o direito das comunidades remanescentes de
+                    quilombos à titulação de suas terras. Foi também o centenário
+                    da abolição, marcado por protestos em várias capitais.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">1995</span>
+                  <h2 class="marco-titulo">
+                    Marcha Zumbi dos Palmares, em Brasília
+                  </h2>
+                  <p class="marco-texto">
+                    Nos 300 anos da morte de Zumbi, milhares de pessoas entregaram
+                    ao governo federal um programa de superação do racismo. A
+                    marcha é apontada como ponto de virada na entrada da questão
+                    racial na agenda de políticas públicas.
+                  </p>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Período 3 -->
+            <div
+              class="tab-pane fade"
+              id="painel-patrimonio"
+              role="tabpanel"
+              aria-labelledby="aba-patrimonio"
+              tabindex="0"
+            >
+              <ol class="linha-tempo">
+                <li class="marco marco-lei">
+                  <span class="marco-ano">2003</span>
+                  <h2 class="marco-titulo">Lei nº 10.639</h2>
+                  <p class="marco-texto">
+                    Tornou obrigatório o ensino de história e cultura
+                    afro-brasileira e africana na educação básica. A lei criou uma
+                    demanda que o país não tinha como atender de imediato:
+                    professores formados e, sobretudo, fontes acessíveis para
+                    trabalhar em aula.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">2004</span>
+                  <h2 class="marco-titulo">
+                    Samba de roda vira patrimônio cultural do Brasil
+                  </h2>
+                  <p class="marco-texto">
+                    O registro pelo Iphan colocou uma prática do Recôncavo Baiano
+                    na mesma lista de bens que antes abrigava sobretudo igrejas e
+                    conjuntos arquitetônicos. Foi também o começo de um debate:
+                    o que muda para um grupo quando ele passa de invisível a
+                    hipervisível?
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">2008</span>
+                  <h2 class="marco-titulo">
+                    Roda de capoeira registrada e Lei nº 11.645
+                  </h2>
+                  <p class="marco-texto">
+                    No mesmo ano, a capoeira entrou na lista de patrimônio
+                    imaterial e a Lei nº 11.645 ampliou a obrigatoriedade do
+                    ensino para incluir a história e a cultura indígena.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">2010</span>
+                  <h2 class="marco-titulo">
+                    Lançamento do Museu Afro Digital, na UFBA
+                  </h2>
+                  <p class="marco-texto">
+                    O seminário de junho de 2010 apresentou publicamente um museu
+                    sem originais: um acervo que digitaliza, descreve e devolve os
+                    documentos a quem os guarda. É a experiência que serve de
+                    referência direta para este projeto.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">2012</span>
+                  <h2 class="marco-titulo">Lei de cotas nas universidades federais</h2>
+                  <p class="marco-texto">
+                    A Lei nº 12.711 reservou vagas para estudantes de escola
+                    pública, com recorte de renda e de raça. Uma geração inteira
+                    de pesquisadores negros entrou na pós-graduação nos anos
+                    seguintes - e mudou as perguntas que a universidade faz.
+                  </p>
+                </li>
+                <li class="marco">
+                  <span class="marco-ano">2014</span>
+                  <h2 class="marco-titulo">
+                    A roda de capoeira na lista da Unesco
+                  </h2>
+                  <p class="marco-texto">
+                    O reconhecimento internacional como patrimônio cultural
+                    imaterial da humanidade consolidou um percurso: a mesma
+                    prática que foi crime no Código Penal de 1890 passou a ser
+                    tratada como bem a proteger.
+                  </p>
+                </li>
+                <li class="marco marco-lei">
+                  <span class="marco-ano">2023</span>
+                  <h2 class="marco-titulo">Vinte anos da Lei nº 10.639</h2>
+                  <p class="marco-texto">
+                    Balanços do período apontam avanço na produção de material
+                    didático e persistência das dificuldades de formação docente.
+                    A conclusão que interessa a um acervo como este é direta: sem
+                    fonte disponível, a lei fica no papel.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao secao-papel">
+        <div class="container">
+          <div class="row gy-5 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <p class="etiqueta-secao">Do documento à aula</p>
+              <h2>Uma lei se cumpre com material na mão</h2>
+              <hr class="divisor-ocre" />
+              <p class="texto-guia">
+                Cada marco desta cronologia deixou rastro em papel, imagem ou
+                som: atas de associação, processos judiciais, jornais, cartazes,
+                fotografias de família, gravações domésticas. Quando esse rastro
+                não é recolhido e descrito, a história continua existindo — mas
+                não pode ser ensinada com fonte.
+              </p>
+              <a href="acervo.html" class="btn btn-anil"
+                >Ver os itens do acervo</a
+              >
+            </div>
+            <div class="col-lg-6">
+              <div class="table-responsive">
+                <table class="table tabela-acervo align-middle mb-0">
+                  <caption class="visually-hidden">
+                    Relação entre marcos históricos e tipos de fonte disponíveis
+                    no acervo
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Marco</th>
+                      <th scope="col">Tipo de fonte</th>
+                      <th scope="col">No acervo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="table-group-divider">
+                    <tr>
+                      <td>Alforrias do século XIX</td>
+                      <td>Documento cartorial</td>
+                      <td><span class="badge text-bg-success">1 item</span></td>
+                    </tr>
+                    <tr>
+                      <td>Imprensa negra</td>
+                      <td>Periódico</td>
+                      <td><span class="badge text-bg-success">1 item</span></td>
+                    </tr>
+                    <tr>
+                      <td>Associativismo negro</td>
+                      <td>Livro de atas</td>
+                      <td><span class="badge text-bg-success">1 item</span></td>
+                    </tr>
+                    <tr>
+                      <td>Movimento negro dos anos 1980</td>
+                      <td>Cartaz e panfleto</td>
+                      <td><span class="badge text-bg-success">1 item</span></td>
+                    </tr>
+                    <tr>
+                      <td>Festas e tradições</td>
+                      <td>Áudio e audiovisual</td>
+                      <td><span class="badge text-bg-success">3 itens</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5>Baobá Digital</h5>
+            <p class="small">
+              Acervo digital de memória africana e afro-brasileira. Documentos
+              abertos para pesquisa, ensino e uso das próprias comunidades que
+              os produziram.
+            </p>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>Navegar</h5>
+            <ul class="lista-rodape">
+              <li><a href="index.html">Início</a></li>
+              <li><a href="acervo.html">Acervo</a></li>
+              <li><a href="linha-do-tempo.html">Linha do tempo</a></li>
+              <li><a href="saberes.html">Saberes</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>Participar</h5>
+            <ul class="lista-rodape">
+              <li><a href="contribua.html">Doar documento</a></li>
+              <li><a href="sobre.html">O projeto</a></li>
+              <li><a href="sobre.html#referencias">Referências</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5>Referência do projeto</h5>
+            <p class="small mb-2">
+              Site desenvolvido a partir da leitura do artigo de Livio Sansone
+              sobre patrimonialização digital e da visita ao Museu Afro Digital
+              da UFBA.
+            </p>
+            <a
+              class="small"
+              href="https://museuafrodigital.ufba.br/"
+              target="_blank"
+              rel="noopener"
+              >museuafrodigital.ufba.br
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
+
+        <p class="creditos mb-0">
+          Baobá Digital · <span data-ano>2026</span> · Projeto acadêmico de
+          desenvolvimento para Internet
+        </p>
+      </div>
+    </footer>
+
+    <button
+      class="btn-voltar-topo"
+      type="button"
+      aria-label="Voltar ao topo da página"
+    >
+      <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/principal.js"></script>
+  </body>
+</html>
